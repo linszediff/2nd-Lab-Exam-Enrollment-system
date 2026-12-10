@@ -24,19 +24,44 @@
 
 def letter_grade(avg):
     # TODO
-    pass
+    if avg >= 90:
+        return "A"
+    elif avg >= 80:
+        return "B"
+    elif avg >= 70:
+        return "C"
+    elif avg >= 60:
+        return "D"
+    else:
+        return "F"
+    
 
 
 def average(scores, drop_lowest=False):
     # TODO
-    pass
-
+    if len(scores) == 0:
+        return 0
+    nscores  = scores.copy()
+    if drop_lowest and len(nscores) > 1:
+        nscores.remove(min(nscores))
+    return round(sum(nscores)) / len(nscores)
 
 def format_name(raw):
     # TODO
-    pass
+    last, first = raw.split(",")
+    last = " ".join(last.split()).title()
+    first = " ".join(first.split()).title()
+    
+    return last + ", " + first
+
 
 
 def student_id(last, first, year, number):
     # TODO
-    pass
+    return f"{str(year)[-2]}-{last[0].upper()}{first[0].upper()}"
+
+if __name__ == "__main__":
+    print(letter_grade(93))
+    print(average([70, 80, 90]))
+    print(format_name("  causing allan,  rheymart Corpuz "))
+    print(student_id("Causing", "Lanz", 2026, 12))

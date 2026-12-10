@@ -11,14 +11,16 @@
 # Your commit message must say what the bugs were (example: "Fix class_stats bugs: ...").
 
 def class_stats(scores):
-    highest = 0
-    lowest = 0
+    highest = scores[0]
+    lowest = scores[0]
     total = 0
-    for i in range(1, len(scores)):
+    for i in range(len(scores)):
         if scores[i] > highest:
-            highest = scores[i]
+            highest = scores[i]           
         if scores[i] < lowest:
             lowest = scores[i]
         total = total + scores[i]
-    average = total // len(scores)
+    average = round(total / len(scores), 2)
     return highest, lowest, average
+
+print(class_stats([70, 80, 90]))
